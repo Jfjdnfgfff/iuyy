@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badr Phone | متجر الهواتف الذكية - مستغانم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        dark: {
+                            50: '#2a2a2e',
+                            100: '#1e1e22',
+                            200: '#18181b',
+                            300: '#141416',
+                            400: '#101012',
+                            500: '#0c0c0e',
+                            600: '#08080a',
+                            700: '#050506',
+                            800: '#030304',
+                            900: '#000000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #050506; color: #ffffff; font-family: 'Tajawal', 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c0c0e; }
+        ::-webkit-scrollbar-thumb { background: #0891b2; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-20px) rotate(-3deg); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(6,182,212,0.15), 0 0 60px rgba(6,182,212,0.05); }
+            50% { box-shadow: 0 0 30px rgba(6,182,212,0.3), 0 0 80px rgba(6,182,212,0.1); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes neonFlicker {
+            0%, 100% { opacity: 1; }
+            92% { opacity: 1; }
+            93% { opacity: 0.6; }
+            94% { opacity: 1; }
+            96% { opacity: 0.8; }
+            97% { opacity: 1; }
+        }
+
+        .animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .animate-fade-in { animation: fadeIn 1s ease forwards; opacity: 0; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-glow { animation: glow 3s ease-in-out infinite; }
+        .animate-neon-flicker { animation: neonFlicker 5s infinite; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-800 { animation-delay: 800ms; }
+
+        /* Neon Text */
+        .neon-text {
+            color: #22d3ee;
+            text-shadow: 0 0 7px rgba(6,182,212,0.6), 0 0 20px rgba(6,182,212,0.3), 0 0 40px rgba(6,182,212,0.15);
+        }
+        .neon-text-sm {
+            text-shadow: 0 0 5px rgba(6,182,212,0.4), 0 0 15px rgba(6,182,212,0.15);
+        }
+
+        /* Neon Border */
+        .neon-border {
+            border: 1px solid rgba(6,182,212,0.2);
+            box-shadow: 0 0 15px rgba(6,182,212,0.05), inset 0 0 15px rgba(6,182,212,0.02);
+        }
+        .neon-border-hover:hover {
+            border-color: rgba(6,182,212,0.5);
+            box-shadow: 0 0 25px rgba(6,182,212,0.15), inset 0 0 25px rgba(6,182,212,0.05);
+        }
+
+        /* Card Glass */
+        .glass-card {
+            background: rgba(14,14,16,0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .glass-card-neon {
+            background: linear-gradient(160deg, rgba(6,182,212,0.04) 0%, rgba(14,14,16,0.9) 40%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(6,182,212,0.12);
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Radial Glow */
+        .radial-glow {
+            background: radial-gradient(ellipse 600px 400px at 50% 30%, rgba(6,182,212,0.08), transparent 70%);
+        }
+        .radial-glow-left {
+            background: radial-gradient(ellipse 400px 300px at 0% 50%, rgba(6,182,212,0.06), transparent 70%);
+        }
+        .radial-glow-right {
+            background: radial-gradient(ellipse 400px 300px at 100% 50%, rgba(6,182,212,0.06), transparent 70%);
+        }
+
+        /* Product Card Hover */
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(6,182,212,0.4);
+            box-shadow: 0 20px 60px rgba(6,182,212,0.1), 0 0 30px rgba(6,182,212,0.05);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        .product-card:hover .product-badge {
+            background: rgba(6,182,212,0.9);
+        }
+        .product-img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+
+        /* Call Button */
+        .call-btn {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            transition: all 0.3s ease;
+        }
+        .call-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6,182,212,0.3);
+        }
+
+        /* Navbar */
+        .navbar-glass {
+            background: rgba(5,5,6,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(6,182,212,0.08);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #22d3ee);
+            box-shadow: 0 0 8px rgba(6,182,212,0.5);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: #22d3ee; }
+
+        /* Stars */
+        .star { color: #22d3ee; text-shadow: 0 0 6px rgba(6,182,212,0.5); }
+        .star-empty { color: #2a2a2e; }
+
+        /* Feature icon glow */
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.05));
+            border: 1px solid rgba(6,182,212,0.2);
+            box-shadow: 0 0 20px rgba(6,182,212,0.08);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            background: rgba(5,5,6,0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(6,182,212,0.1);
+        }
+
+        /* Shimmer effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent 0%, rgba(6,182,212,0.08) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(6,182,212,0.2), transparent);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+        }
+        .floating-whatsapp .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(37,211,102,0.3);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="grid-pattern">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar-glass fixed top-0 left-0 right-0 z-50 h-16">
+        <div class="max-w-6xl mx-auto h-full px-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-400 to-neon-600 flex items-center justify-center shadow-lg shadow-neon-500/20 group-hover:shadow-neon-500/40 transition-shadow duration-300">
+                    <iconify-icon icon="lucide:smartphone" class="text-white text-lg"></iconify-icon>
+                </div>
+                <span class="text-lg font-bold tracking-tight">
+                    <span class="text-white">Badr</span>
+                    <span class="neon-text neon-text-sm"> phone</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm font-medium text-zinc-400">الرئيسية</a>
+                <a href="#products" class="nav-link text-sm font-medium text-zinc-400">المنتجات</a>
+                <a href="#services" class="nav-link text-sm font-medium text-zinc-400">الخدمات</a>
+                <a href="#features" class="nav-link text-sm font-medium text-zinc-400">لماذا نحن</a>
+                <a href="#contact" class="nav-link text-sm font-medium text-zinc-400">تواصل معنا</a>
+            </div>
+
+            <!-- CTA + Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/213675016029" target="_blank"
+                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg whatsapp-btn text-white text-xs font-bold uppercase tracking-wider">
+                    <iconify-icon icon="lucide:message-circle" class="text-sm"></iconify-icon>
+                    اطلب الآن
+                </a>
+                <button id="menuToggle" class="md:hidden w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-zinc-400 hover:text-neon-400 hover:border-neon-500/30 transition-all duration-300">
+                    <iconify-icon icon="lucide:menu" class="text-xl" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu hidden absolute top-16 left-0 right-0 py-4 px-5" style="animation: slideDown 0.3s ease;">
+            <div class="flex flex-col gap-1">
+                <a href="#home" class="mobile-link px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-neon-400 hover:bg-neon-500/5 transition-all duration-200">الرئيسية</a>
+                <a href="#products" class="mobile-link px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-neon-400 hover:bg-neon-500/5 transition-all duration-200">المنتجات</a>
+                <a href="#services" class="mobile-link px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-neon-400 hover:bg-neon-500/5 transition-all duration-200">الخدمات</a>
+                <a href="#features" class="mobile-link px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-neon-400 hover:bg-neon-500/5 transition-all duration-200">لماذا نحن</a>
+                <a href="#contact" class="mobile-link px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-neon-400 hover:bg-neon-500/5 transition-all duration-200">تواصل معنا</a>
+                <div class="pt-3 mt-2 border-t border-white/5">
+                    <a href="https://wa.me/213675016029" target="_blank"
+                       class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg whatsapp-btn text-white text-sm font-bold">
+                        <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                        اطلب عبر الواتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section id="home" class="relative min-h-screen flex items-center pt-16 radial-glow overflow-hidden">
+        <!-- Background Orbs -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-neon-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-neon-600/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-5 w-full py-20 md:py-0">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="order-2 md:order-1">
+                    <div class="animate-fade-up">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neon-500/20 bg-neon-500/5 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-neon-400 animate-pulse"></span>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-neon-400">مستغانم - شارع خطاب عبد القادر</span>
+                        </div>
+                    </div>
+
+                    <h1 class="animate-fade-up delay-100 text-3xl sm:text-4xl md:text-5xl lg:text-[3.3rem] font-extrabold leading-[1.15] tracking-tight mb-6">
+                        <span class="text-white">وجهتك الأولى لأحدث</span><br>
+                        <span class="text-white">الهواتف الذكية</span>
+                        <span class="neon-text"> والإكسسوارات</span><br>
+                        <span class="text-white">الأصلية في </span>
+                        <span class="neon-text animate-neon-flicker">مستغانم</span>
+                    </h1>
+
+                    <p class="animate-fade-up delay-200 text-base md:text-lg text-zinc-400 font-light leading-relaxed mb-8 max-w-lg">
+                        اكتشف مجموعة واسعة من أحدث الهواتف الذكية والإكسسوارات الأصلية مع خدمات صيانة وبرمجة احترافية. جودة مضمونة وأسعار تنافسية.
+                    </p>
+
+                    <div class="animate-fade-up delay-300 flex flex-col sm:flex-row gap-3 mb-10">
+                        <a href="https://wa.me/213675016029?text=مرحبا، أريد الاستفسار عن المنتجات المتوفرة" target="_blank"
+                           class="whatsapp-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-white text-sm font-bold tracking-wide">
+                            <iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon>
+                            اطلب واستفسر عبر واتساب
+                        </a>
+                        <a href="tel:+213675016029"
+                           class="call-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-white text-sm font-bold tracking-wide">
+                            <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            اتصل بنا الآن
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="animate-fade-up delay-400 flex items-center gap-6 md:gap-8">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold neon-text neon-text-sm">+500</div>
+                            <div class="text-[11px] text-zinc-500 font-medium mt-0.5">منتج متوفر</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold neon-text neon-text-sm">4.6</div>
+                            <div class="flex items-center gap-0.5 mt-1 justify-center">
+                                <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                                <iconify-icon icon="lucide:star-half" class="text-xs star"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold neon-text neon-text-sm">+3</div>
+                            <div class="text-[11px] text-zinc-500 font-medium mt-0.5">سنوات خبرة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="order-1 md:order-2 flex justify-center animate-fade-in delay-300">
+                    <div class="relative">
+                        <!-- Glow behind phone -->
+                        <div class="absolute inset-0 bg-neon-500/10 rounded-3xl blur-3xl scale-90"></div>
+                        <!-- Phone Image -->
+                        <div class="relative animate-float animate-glow rounded-3xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=800&fit=crop&crop=center"
+                                 alt="هاتف ذكي راقي"
+                                 class="w-64 sm:w-72 md:w-80 h-auto rounded-3xl"
+                                 loading="eager">
+                            <!-- Overlay gradient -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-700/60 via-transparent to-transparent rounded-3xl"></div>
+                        </div>
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-3 -right-3 sm:bottom-4 sm:-right-6 glass-card-neon rounded-2xl px-4 py-3 animate-fade-up delay-600">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:check-circle" class="text-green-400 text-sm"></iconify-icon>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-white">منتجات أصلية</div>
+                                    <div class="text-[10px] text-zinc-500">ضمان موثوق</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating badge 2 -->
+                        <div class="absolute -top-2 -left-2 sm:top-4 sm:-left-6 glass-card-neon rounded-2xl px-4 py-3 animate-fade-up delay-700">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-neon-500/20 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:zap" class="text-neon-400 text-sm"></iconify-icon>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-white">توصيل سريع</div>
+                                    <div class="text-[10px] text-zinc-500">مستغانم وضواحيها</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden md:block">
+            <iconify-icon icon="lucide:chevron-down" class="text-neon-500/50 text-2xl"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ============ PRODUCTS SECTION ============ -->
+    <section id="products" class="relative py-20 md:py-28 radial-glow-left">
+        <div class="max-w-6xl mx-auto px-5">
+            <!-- Section Header -->
+            <div class="text-center mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neon-500/15 bg-neon-500/5 mb-4">
+                    <iconify-icon icon="lucide:box" class="text-neon-400 text-xs"></iconify-icon>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-neon-400">منتجاتنا المميزة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+                    <span class="text-white">أحدث </span>
+                    <span class="neon-text">الهواتف الذكية</span>
+                </h2>
+                <p class="text-zinc-500 font-light max-w-xl mx-auto">تشكيلة واسعة من أحدث هواتف الشركات العالمية بأسعار تنافسية وضمان حقيقي</p>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                <!-- Product 1 -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=400&fit=crop&crop=center"
+                             alt="Samsung Galaxy S24 Ultra"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن Samsung Galaxy S24 Ultra" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                        <div class="product-badge absolute top-3 right-3 px-2.5 py-1 rounded-md bg-neon-500/80 text-[10px] font-bold text-white uppercase tracking-wider transition-all duration-300">
+                            جديد
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">Samsung Galaxy S24 Ultra</h3>
+                        <p class="text-xs text-zinc-500 mb-3">كاميرا 200MP - معالج Snapdragon 8 Gen 3 - قلم S-Pen مدمج</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">استفسار عن السعر</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1591337676887-a217a6c5a5a6?w=500&h=400&fit=crop&crop=center"
+                             alt="iPhone 15 Pro Max"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن iPhone 15 Pro Max" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                        <div class="product-badge absolute top-3 right-3 px-2.5 py-1 rounded-md bg-neon-500/80 text-[10px] font-bold text-white uppercase tracking-wider transition-all duration-300">
+                            مطلوب
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">iPhone 15 Pro Max</h3>
+                        <p class="text-xs text-zinc-500 mb-3">تصميم تيتانيوم - كاميرا 48MP - شريحة A17 Pro</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">استفسار عن السعر</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&h=400&fit=crop&crop=center"
+                             alt="Samsung Galaxy Z Fold"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن Samsung Galaxy Z Fold" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                        <div class="product-badge absolute top-3 right-3 px-2.5 py-1 rounded-md bg-neon-500/80 text-[10px] font-bold text-white uppercase tracking-wider transition-all duration-300">
+                            حصري
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">Samsung Galaxy Z Fold5</h3>
+                        <p class="text-xs text-zinc-500 mb-3">شاشة قابلة للطي - Flex Mode - تصميم أنيق وخفيف</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">استفسار عن السعر</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 - Accessories -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=400&fit=crop&crop=center"
+                             alt="سماعات أصلية"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن السماعات والإكسسوارات" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">سماعات وأكسسوارات أصلية</h3>
+                        <p class="text-xs text-zinc-500 mb-3">سماعات لاسلكية - سماعات رأس - شواحن - حافظات - واقي شاشة</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">أسعار متنوعة</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=500&h=400&fit=crop&crop=center"
+                             alt="سماعات لاسلكية"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن السماعات اللاسلكية" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">سماعات لاسلكية فاخرة</h3>
+                        <p class="text-xs text-zinc-500 mb-3">عزل ضوضاء متقدم - صوت ستيريو عالي الجودة - بطارية تدوم طويلاً</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">استفسار عن السعر</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card glass-card-neon rounded-2xl overflow-hidden reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-dark-300">
+                        <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500&h=400&fit=crop&crop=center"
+                             alt="إكسسوارات متنوعة"
+                             class="product-img w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-700/90 via-dark-700/40 to-transparent flex items-end p-5">
+                            <a href="https://wa.me/213675016029?text=أريد الاستفسار عن الإكسسوارات المتوفرة" target="_blank"
+                               class="whatsapp-btn px-5 py-2.5 rounded-lg text-white text-xs font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                                اطلب الآن
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold text-white mb-1">إكسسوارات شاملة</h3>
+                        <p class="text-xs text-zinc-500 mb-3">بطاريات محمولة - كابلات - حوامل - علب حماية بتصاميم عصرية</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neon-400 font-bold text-lg">أسعار متنوعة</span>
+                            <iconify-icon icon="lucide:arrow-up-left" class="text-neon-500/50 text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ============ SERVICES SECTION ============ -->
+    <section id="services" class="relative py-20 md:py-28 radial-glow-right">
+        <div class="max-w-6xl mx-auto px-5">
+            <!-- Section Header -->
+            <div class="text-center mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neon-500/15 bg-neon-500/5 mb-4">
+                    <iconify-icon icon="lucide:wrench" class="text-neon-400 text-xs"></iconify-icon>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-neon-400">خدماتنا</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+                    <span class="text-white">خدمات </span>
+                    <span class="neon-text">احترافية</span>
+                    <span class="text-white"> موثوقة</span>
+                </h2>
+                <p class="text-zinc-500 font-light max-w-xl mx-auto">نقدم لكم خدمات صيانة وبرمجة الهواتف بأيدي فنيين متخصصين وذوي خبرة عالية</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:cpu" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">برمجة الهواتف</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">فلاش وتثبيت الأنظمة لجميع أنواع الهواتف - Android و iOS - مع حفظ بياناتك بأمان تام.</p>
+                    <a href="https://wa.me/213675016029?text=أريد خدمة برمجة هاتف" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group" style="transition-delay: 100ms;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:monitor-smartphone" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">تغيير الشاشات</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">استبدال شاشات مكسورة أو متضررة بشاشات أصلية عالية الجودة مع ضمان على العمل.</p>
+                    <a href="https://wa.me/213675016029?text=أريد خدمة تغيير شاشة" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group" style="transition-delay: 200ms;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:battery-charging" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">تغيير البطاريات</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">استبدال البطاريات التالفة أو الضعيفة ببطاريات أصلية لاستعادة أداء جهازك الكامل.</p>
+                    <a href="https://wa.me/213675016029?text=أريد خدمة تغيير بطارية" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:shield-check" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">فتح الشبكات</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">فتح هواتف مقفلة على شبكات محددة لاستخدام أي شريحة SIM من أي مزود خدمة.</p>
+                    <a href="https://wa.me/213675016029?text=أريد خدمة فتح شبكة هاتف" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group" style="transition-delay: 100ms;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:hard-drive" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">توسيع الذاكرة</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">ترقية سعة التخزين الداخلي لهاتفك للحصول على مساحة أكبر لملفاتك وتطبيقاتك.</p>
+                    <a href="https://wa.me/213675016029?text=أريد خدمة توسيع ذاكرة هاتف" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card-neon neon-border-hover rounded-2xl p-7 transition-all duration-500 reveal group" style="transition-delay: 200ms;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:droplets" class="text-neon-400 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">إصلاح أعطال الماء</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">معالجة الأجهزة المتضررة من الماء بأساليب احترافية مع تشخيص مجاني دقيق.</p>
+                    <a href="https://wa.me/213675016029?text=أريد إصلاح هاتف تعرض للماء" target="_blank"
+                       class="inline-flex items-center gap-1.5 text-neon-400 text-xs font-bold group-hover:gap-2.5 transition-all duration-300">
+                        احجز موعد
+                        <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ============ FEATURES SECTION ============ -->
+    <section id="features" class="relative py-20 md:py-28 radial-glow">
+        <div class="max-w-6xl mx-auto px-5">
+            <!-- Section Header -->
+            <div class="text-center mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neon-500/15 bg-neon-500/5 mb-4">
+                    <iconify-icon icon="lucide:award" class="text-neon-400 text-xs"></iconify-icon>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-neon-400">لماذا Badr Phone</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+                    <span class="text-white">ثقة عملائنا هي </span>
+                    <span class="neon-text">أصولنا</span>
+                </h2>
+                <p class="text-zinc-500 font-light max-w-xl mx-auto">نحرص على تقديم أفضل تجربة شراء وخدمة لكل زائر وعميل</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Feature 1 - Rating -->
+                <div class="glass-card neon-border-hover rounded-2xl p-6 text-center transition-all duration-500 reveal group">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:star" class="text-neon-400 text-3xl"></iconify-icon>
+                    </div>
+                    <div class="text-3xl font-extrabold neon-text neon-text-sm mb-1">4.6</div>
+                    <div class="flex items-center justify-center gap-0.5 mb-2">
+                        <iconify-icon icon="lucide:star" class="text-sm star"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-sm star"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-sm star"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-sm star"></iconify-icon>
+                        <iconify-icon icon="lucide:star-half" class="text-sm star"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1">تقييم ممتاز</h3>
+                    <p class="text-xs text-zinc-500 font-light">آراء عملاء راضين يؤكدون جودة خدماتنا ومنتجاتنا</p>
+                </div>
+
+                <!-- Feature 2 - Original Products -->
+                <div class="glass-card neon-border-hover rounded-2xl p-6 text-center transition-all duration-500 reveal group" style="transition-delay: 100ms;">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:badge-check" class="text-neon-400 text-3xl"></iconify-icon>
+                    </div>
+                    <div class="text-3xl font-extrabold neon-text neon-text-sm mb-1">100%</div>
+                    <div class="text-xs text-neon-500 font-medium mb-2">منتجات أصلية</div>
+                    <h3 class="text-sm font-bold text-white mb-1">موثوقية مضمونة</h3>
+                    <p class="text-xs text-zinc-500 font-light">جميع منتجاتنا أصلية ومضمونة مع فواتير رسمية</p>
+                </div>
+
+                <!-- Feature 3 - Fast Service -->
+                <div class="glass-card neon-border-hover rounded-2xl p-6 text-center transition-all duration-500 reveal group" style="transition-delay: 200ms;">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:zap" class="text-neon-400 text-3xl"></iconify-icon>
+                    </div>
+                    <div class="text-3xl font-extrabold neon-text neon-text-sm mb-1">سريع</div>
+                    <div class="text-xs text-neon-500 font-medium mb-2">خدمة فورية</div>
+                    <h3 class="text-sm font-bold text-white mb-1">خدمة بدون انتظار</h3>
+                    <p class="text-xs text-zinc-500 font-light">نقدّم خدمات الصيانة بسرعة فائقة دون تأخير غير مبرر</p>
+                </div>
+
+                <!-- Feature 4 - Location -->
+                <div class="glass-card neon-border-hover rounded-2xl p-6 text-center transition-all duration-500 reveal group" style="transition-delay: 300ms;">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:shadow-neon-500/20 transition-shadow duration-300">
+                        <iconify-icon icon="lucide:map-pin" class="text-neon-400 text-3xl"></iconify-icon>
+                    </div>
+                    <div class="text-3xl font-extrabold neon-text neon-text-sm mb-1">مركزي</div>
+                    <div class="text-xs text-neon-500 font-medium mb-2">موقع استراتيجي</div>
+                    <h3 class="text-sm font-bold text-white mb-1">سهولة الوصول</h3>
+                    <p class="text-xs text-zinc-500 font-light">شارع خطاب عبد القادر - قلب مدينة مستغانم</p>
+                </div>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="mt-14 reveal">
+                <div class="relative overflow-hidden rounded-2xl neon-border" style="background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(6,182,212,0.02));">
+                    <div class="absolute inset-0 shimmer"></div>
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 p-8 md:p-10">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-2">هل تبحث عن هاتف معين أو تحتاج صيانة؟</h3>
+                            <p class="text-sm text-zinc-400 font-light">تواصل معنا الآن عبر الواتساب وسنرد عليك في أسرع وقت ممكن</p>
+                        </div>
+                        <a href="https://wa.me/213675016029?text=مرحبا، أحتاج مساعدة" target="_blank"
+                           class="whatsapp-btn shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-white text-sm font-bold tracking-wide">
+                            <iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon>
+                            تواصل عبر واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact" class="relative py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid md:grid-cols-3 gap-10 md:gap-8 mb-12">
+                <!-- Column 1 - Brand -->
+                <div class="reveal">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-400 to-neon-600 flex items-center justify-center shadow-lg shadow-neon-500/20">
+                            <iconify-icon icon="lucide:smartphone" class="text-white text-lg"></iconify-icon>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight">
+                            <span class="text-white">Badr</span>
+                            <span class="neon-text neon-text-sm"> phone</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-5">
+                        متجر متخصص في بيع الهواتف الذكية والإكسسوارات الأصلية مع خدمات صيانة وبرمجة احترافية في مستغانم.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-0.5">
+                            <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-xs star"></iconify-icon>
+                            <iconify-icon icon="lucide:star-half" class="text-xs star"></iconify-icon>
+                        </div>
+                        <span class="text-xs text-zinc-400 font-medium">4.6/5 - تقييم العملاء</span>
+                    </div>
+                </div>
+
+                <!-- Column 2 - Quick Links -->
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h4 class="text-sm font-bold text-white mb-5 uppercase tracking-wider">روابط سريعة</h4>
+                    <div class="flex flex-col gap-3">
+                        <a href="#home" class="text-sm text-zinc-500 hover:text-neon-400 transition-colors duration-200 flex items-center gap-2">
+                            <iconify-icon icon="lucide:chevron-left" class="text-[10px] text-neon-600"></iconify-icon>
+                            الرئيسية
+                        </a>
+                        <a href="#products" class="text-sm text-zinc-500 hover:text-neon-400 transition-colors duration-200 flex items-center gap-2">
+                            <iconify-icon icon="lucide:chevron-left" class="text-[10px] text-neon-600"></iconify-icon>
+                            المنتجات
+                        </a>
+                        <a href="#services" class="text-sm text-zinc-500 hover:text-neon-400 transition-colors duration-200 flex items-center gap-2">
+                            <iconify-icon icon="lucide:chevron-left" class="text-[10px] text-neon-600"></iconify-icon>
+                            خدمات الصيانة
+                        </a>
+                        <a href="#features" class="text-sm text-zinc-500 hover:text-neon-400 transition-colors duration-200 flex items-center gap-2">
+                            <iconify-icon icon="lucide:chevron-left" class="text-[10px] text-neon-600"></iconify-icon>
+                            لماذا نحن
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 3 - Contact -->
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <h4 class="text-sm font-bold text-white mb-5 uppercase tracking-wider">تواصل معنا</h4>
+                    <div class="flex flex-col gap-4">
+                        <!-- Phone -->
+                        <a href="tel:+213675016029"
+                           class="flex items-center gap-3 group">
+                            <div class="w-10 h-10 rounded-lg bg-neon-500/10 border border-neon-500/20 flex items-center justify-center group-hover:bg-neon-500/20 transition-all duration-300">
+                                <iconify-icon icon="lucide:phone" class="text-neon-400 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-zinc-600 uppercase tracking-wider font-medium">اتصل مباشرة</div>
+                                <div class="text-sm text-zinc-300 font-medium group-hover:text-neon-400 transition-colors duration-200" dir="ltr">+213 675 016 029</div>
+                            </div>
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/213675016029" target="_blank"
+                           class="flex items-center gap-3 group">
+                            <div class="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center group-hover:bg-green-500/20 transition-all duration-300">
+                                <iconify-icon icon="lucide:message-circle" class="text-green-400 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-zinc-600 uppercase tracking-wider font-medium">واتساب</div>
+                                <div class="text-sm text-zinc-300 font-medium group-hover:text-green-400 transition-colors duration-200" dir="ltr">+213 675 016 029</div>
+                            </div>
+                        </a>
+                        <!-- Location -->
+                        <a href="https://maps.google.com/?q=شارع+خطاب+عبد+القادر+مستغانم+الجزائر" target="_blank"
+                           class="flex items-center gap-3 group">
+                            <div class="w-10 h-10 rounded-lg bg-neon-500/10 border border-neon-500/20 flex items-center justify-center group-hover:bg-neon-500/20 transition-all duration-300">
+                                <iconify-icon icon="lucide:map-pin" class="text-neon-400 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-zinc-600 uppercase tracking-wider font-medium">الموقع</div>
+                                <div class="text-sm text-zinc-300 font-medium group-hover:text-neon-400 transition-colors duration-200">شارع خطاب عبد القادر، مستغانم</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="reveal">
+                <div class="glass-card rounded-2xl p-6 mb-10">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                        <a href="tel:+213675016029"
+                           class="call-btn flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white text-sm font-bold flex-1 sm:flex-none">
+                            <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            اتصل الآن
+                        </a>
+                        <a href="https://wa.me/213675016029?text=مرحبا من موقع Badr Phone" target="_blank"
+                           class="whatsapp-btn flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white text-sm font-bold flex-1 sm:flex-none">
+                            <iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon>
+                            مراسلة واتساب
+                        </a>
+                        <a href="https://maps.google.com/?q=شارع+خطاب+عبد+القادر+مستغانم+الجزائر" target="_blank"
+                           class="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white text-sm font-bold border border-neon-500/30 bg-neon-500/10 hover:bg-neon-500/20 transition-all duration-300 flex-1 sm:flex-none">
+                            <iconify-icon icon="lucide:navigation" class="text-lg text-neon-400"></iconify-icon>
+                            اتجاهات الخريطة
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/5 pt-8 reveal">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-zinc-600 text-center sm:text-right">
+                        © 2025 <span class="text-zinc-500">Badr Phone</span> - جميع الحقوق محفوظة | مستغانم، الجزائر
+                    </p>
+                    <div class="flex items-center gap-1 text-[11px] text-zinc-700">
+                        <span>صُمم بـ</span>
+                        <iconify-icon icon="lucide:heart" class="text-neon-600 text-xs"></iconify-icon>
+                        <span>في مستغانم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+    <a href="https://wa.me/213675016029?text=مرحبا من موقع Badr Phone" target="_blank" class="floating-whatsapp" aria-label="تواصل عبر واتساب">
+        <div class="pulse-ring"></div>
+        <iconify-icon icon="lucide:message-circle" class="text-white text-2xl relative z-10"></iconify-icon>
+    </a>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let isMenuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('icon', 'lucide:x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('icon', 'lucide:menu');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('icon', 'lucide:menu');
+            });
+        });
+
+        // Close mobile menu on outside click
+        document.addEventListener('click', (e) => {
+            if (isMenuOpen && !mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('icon', 'lucide:menu');
+            }
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.borderBottomColor = 'rgba(6,182,212,0.12)';
+                navbar.style.background = 'rgba(5,5,6,0.95)';
+            } else {
+                navbar.style.borderBottomColor = 'rgba(6,182,212,0.08)';
+                navbar.style.background = 'rgba(5,5,6,0.85)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 70;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active nav link highlight on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-neon-400');
+                link.classList.add('text-zinc-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-zinc-400');
+                    link.classList.add('text-neon-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
